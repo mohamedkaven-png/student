@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مجمّع بيانات الطلاب</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:bold 18px Tahoma,"Segoe UI",Arial,sans-serif;background:linear-gradient(135deg,#e8f0ff,#fdf1ff);color:#1c2540;min-height:100vh}
+button,input,select{font:inherit}
+.hdr{background:linear-gradient(120deg,#1d4ed8,#7c3aed 60%,#db2777);color:#fff;padding:14px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:0 4px 14px #0003}
+.hdr svg{width:84px;height:84px;flex:none;filter:drop-shadow(0 3px 6px #0005)}
+.hdr h1{margin:0;font-size:36px;font-weight:900;text-shadow:0 2px 6px #0004}
+.hdr small{display:block;font-size:18px;opacity:.9}
+.hdr .sp{flex:1}
+.dev{text-align:center;font-size:20px;line-height:1.9}
+.wa{display:inline-block;background:linear-gradient(#25d366,#128c7e);color:#fff;text-decoration:none;padding:6px 20px;border-radius:30px;box-shadow:0 3px 0 #0004}
+.wa:hover{filter:brightness(1.1)}
+.wrap{max-width:1200px;margin:20px auto;padding:0 14px}
+.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 6px 22px #1d2b5a22;margin-bottom:18px}
+.login{max-width:520px;margin:30px auto}
+.tabs{display:flex;gap:10px;margin-bottom:18px}
+.tabs button{flex:1}
+input[type=text],input[type=password],input[type=search],select,textarea{width:100%;padding:12px 14px;border:2px solid #c7d2fe;border-radius:12px;background:#f8faff;margin:6px 0 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#7c3aed;box-shadow:0 0 0 4px #7c3aed25}
+label{display:block;color:#3730a3}
+.btn{border:0;color:#fff;padding:13px 22px;border-radius:14px;cursor:pointer;font-weight:900;box-shadow:0 4px 0 #0003;transition:.15s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.b1{background:linear-gradient(#22c55e,#16a34a)}.b2{background:linear-gradient(#3b82f6,#1d4ed8)}
+.b3{background:linear-gradient(#f59e0b,#d97706)}.b4{background:linear-gradient(#ef4444,#b91c1c)}
+.b5{background:linear-gradient(#a855f7,#7e22ce)}.b6{background:linear-gradient(#14b8a6,#0f766e)}
+.b7{background:linear-gradient(#64748b,#334155)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tw{overflow:auto;border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{border:2px solid #6366f1;padding:10px 12px;text-align:center}
+th{background:linear-gradient(#4f46e5,#4338ca);color:#fff;white-space:nowrap}
+tr:nth-child(even) td{background:#f1f5ff}
+td.nm{text-align:right}
+.ic{border:0;border-radius:10px;width:42px;height:42px;font-size:20px;cursor:pointer;color:#fff;margin:0 2px}
+.th{width:54px;height:54px;border-radius:50%;object-fit:cover;border:3px solid #a78bfa}
+.x{background:none;border:0;color:#fecaca;cursor:pointer;font-size:18px;font-weight:900}
+dialog{border:0;border-radius:18px;padding:24px;width:min(560px,94vw);box-shadow:0 10px 50px #0006}
+dialog::backdrop{background:#0008}
+dialog h3{margin:0 0 12px;color:#4338ca;font-size:24px}
+.foot{text-align:center;background:#1e1b4b;color:#e0e7ff;padding:20px;margin-top:30px;line-height:2}
+.foot a{color:#fde68a;text-decoration:none}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:14px 26px;border-radius:14px;z-index:99;display:none}
+.ro{user-select:none;-webkit-user-select:none}
+.hide{display:none!important}
+.hint{color:#64748b;font-size:16px}
+</style>
+</head>
+<body>
+<div class="hdr">
+ <svg viewBox="0 0 100 100"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><circle cx="50" cy="50" r="48" fill="#fff"/><circle cx="50" cy="50" r="42" fill="url(#g1)"/><path d="M50 22 14 40l36 18 36-18z" fill="#1e3a8a"/><path d="M28 52v14c0 6 10 12 22 12s22-6 22-12V52L50 62z" fill="#2563eb"/><path d="M86 40v22" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/><circle cx="86" cy="64" r="4" fill="#db2777"/></svg>
+ <div><h1>مجمّع بيانات الطلاب</h1><small>تسجيل وإدارة بيانات الطلاب بدون إنترنت</small></div>
+ <div class="sp"></div>
+ <div class="dev">👨‍💻 المطور: سيد أمين<br><a class="wa" href="https://wa.me/201065189335" target="_blank" rel="noopener">💬 تواصل واتساب</a></div>
+ <div class="sp"></div>
+ <div id="who" class="hide"><span id="whoT"></span> <button class="btn b4" onclick="logout()">خروج 🚪</button></div>
+</div>
+
+<div class="wrap">
+ <div id="login" class="card login">
+  <div class="tabs"><button class="btn b2" id="tS" onclick="tab('s')">🎓 دخول المستخدم</button><button class="btn b5" id="tA" onclick="tab('a')">🛠️ دخول المطور</button></div>
+  <div id="pS">
+   <label>ابحث عن اسمك (بدون الاهتمام بالهمزات أو التاء المربوطة)</label>
+   <input type="search" id="sq" oninput="fillSel()" placeholder="اكتب اسمك...">
+   <label>اختر اسم الطالب</label><select id="ss" size="5" onchange="pick()" onclick="if(event.target.tagName=='OPTION')pick()"></select>
+   <label>الرقم القومي (14 رقم) أو كلمة المرور التي حددها المسؤول</label><input type="password" id="sp" placeholder="الرقم القومي" onkeydown="if(event.key=='Enter')doLogin()">
+  </div>
+  <div id="pA" class="hide">
+   <label>كلمة مرور المطور</label><input type="password" id="ap" onkeydown="if(event.key=='Enter')doLogin()">
+  </div>
+  <button class="btn b1" style="width:100%" onclick="doLogin()">دخول ✅</button>
+ </div>
+ <div id="app" class="hide"></div>
+</div>
+
+<div class="foot">
+ تم التطوير بواسطة أ / سيد أمين<br>
+ 📞 <a href="tel:01284487823">01284487823</a> &nbsp;|&nbsp; واتساب 💬 <a href="https://wa.me/201065189335" target="_blank">01065189335</a> &nbsp;|&nbsp; ✉️ <a href="mailto:eleashad2029@gmail.com">eleashad2029@gmail.com</a>
+</div>
+
+<dialog id="dlg"><h3 id="dT"></h3><div id="dB"></div><div class="bar" style="margin:10px 0 0"><button class="btn b1" id="dOk">حفظ</button><button class="btn b7" onclick="dlg.close()">إلغاء</button></div></dialog>
+<input type="file" id="fx" class="hide" accept=".xlsx,.csv,.txt">
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),dlg=$('#dlg');
+const norm=s=>String(s||'').replace(/[\u064B-\u065F\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim().toLowerCase();
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dg=s=>String(s||'').replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/\s/g,'');
+const isHid=f=>isNidF(f)||f.hid;
+const isNidF=f=>f.id=='nid'||/قوم|national/i.test(f.label);
+const fieldFor=h=>S.fields.find(f=>norm(f.label)==norm(h))||(/قوم|national/i.test(h)?S.fields.find(isNidF):null);
+const nidOf=st=>{for(const f of S.fields)if(isNidF(f)){const v=dg(st.data[f.id]||'').replace(/\D/g,'');if(v)return v}return ''};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let S={fields:[{id:'job',label:'مهنة الأب'},{id:'tel',label:'رقم التليفون'},{id:'nid',label:'الرقم القومي'}],students:[],v:2},me=null,role='s',q='',DBH=null;
+// favicon
+document.head.insertAdjacentHTML('beforeend','<link rel="icon" href="data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#f97316"/><path d="M50 22 14 40l36 18 36-18z" fill="#1e3a8a"/><path d="M28 52v14c0 6 10 12 22 12s22-6 22-12V52L50 62z" fill="#2563eb"/></svg>')+'">');
+// storage (IndexedDB)
+function idb(){return new Promise(r=>{try{const o=indexedDB.open('studentsApp',1);o.onupgradeneeded=()=>o.result.createObjectStore('k');o.onsuccess=()=>r(o.result);o.onerror=()=>r(null)}catch(e){r(null)}})}
+async function load(){DBH=await idb();if(!DBH)return;await new Promise(r=>{const g=DBH.transaction('k').objectStore('k').get('s');g.onsuccess=()=>{if(g.result)S=g.result;r()};g.onerror=r})}
+function save(){if(DBH)DBH.transaction('k','readwrite').objectStore('k').put(S,'s')}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2600)}
+// login
+function tab(r){role=r;$('#pS').classList.toggle('hide',r!='s');$('#pA').classList.toggle('hide',r!='a')}
+function pick(){const o=$('#ss').selectedOptions[0];if(o&&o.value)$('#sq').value=o.textContent;$('#sp').focus()}
+function fillSel(){const k=norm($('#sq').value),l=S.students.filter(s=>norm(s.name).includes(k));$('#ss').innerHTML=l.length?l.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join(''):'<option value="">— لا توجد أسماء —</option>';if(l.length)$('#ss').selectedIndex=0}
+function doLogin(){
+ if(role=='a'){if($('#ap').value!=='admin2027')return toast('كلمة مرور المطور غير صحيحة ❌');me={role:'a'}}
+ else{const id=$('#ss').value;if(!id)return toast('اختر اسمك أولاً');const st=S.students.find(x=>x.id==id),pwr=$('#sp').value;
+  const need=st.pw||S.gpw;if(need){if(pwr!==need)return toast('كلمة المرور غير صحيحة ❌')}
+  else{const nid=nidOf(st);if(!nid)return toast('لا يوجد رقم قومي مسجل أمام اسمك في السجل، راجع المسؤول');if(dg(pwr).replace(/\D/g,'')!==nid)return toast('الرقم القومي غير مطابق لما في السجل ❌')}
+  me={role:'s',id}}
+ $('#login').classList.add('hide');$('#app').classList.remove('hide');$('#who').classList.remove('hide');
+ $('#whoT').textContent=me.role=='a'?'👨‍💻 المطور':'🎓 '+S.students.find(s=>s.id==me.id).name;render()}
+function logout(){me=null;$('#ap').value=$('#sp').value='';$('#app').classList.add('hide');$('#who').classList.add('hide');$('#login').classList.remove('hide');fillSel()}
+// render
+const isA=()=>me&&me.role=='a';
+function render(){
+ const A=isA(),VF=A?S.fields:S.fields.filter(f=>!isHid(f)),list=S.students.filter(s=>norm(s.name).includes(norm(q)));
+ let h='';
+ if(A)h+=`<div class="card"><div class="bar">
+  <button class="btn b1" onclick="editSt()">➕ إضافة طالب</button>
+  <button class="btn b5" onclick="addField()">🧩 إضافة حقل</button>
+  <button class="btn b7" onclick="settings()">⚙️ الإعدادات</button>
+  <button class="btn b7" onclick="delFieldDlg()">➖ حذف حقل</button>
+  <button class="btn b2" onclick="$('#fx').click()">📥 استيراد أسماء (Excel)</button>
+  <button class="btn b3" onclick="pasteDlg()">📋 لصق من Excel</button>
+  <button class="btn b6" onclick="copyTbl()">📄 نسخ الجدول</button>
+  <button class="btn b4" onclick="delAll()">🗑️ حذف بيانات السجل</button></div>
+  <div class="hint">الاستيراد يقرأ عمود «الاسم» فقط. عدد الطلاب: ${S.students.length}</div></div>`;
+ else{const m=S.students.find(s=>s.id==me.id);h+=`<div class="card"><h3 style="margin-top:0;color:#4338ca">✍️ بياناتي: ${esc(m.name)}</h3>${form(m,true)}<button class="btn b1" onclick="saveMine()">💾 حفظ بياناتي</button></div>`}
+ h+=`<div class="card ${A?'':'ro'}" ${A?'':'oncopy="return false" oncut="return false" oncontextmenu="return false"'}><input type="search" placeholder="🔍 بحث بالاسم..." value="${esc(q)}" oninput="q=this.value;render();this.focus()" style="max-width:420px"><div class="tw"><table id="tbl"><thead><tr><th>#</th><th>الصورة</th><th>الاسم</th>`
+ VF.forEach(f=>h+=`<th>${esc(f.label)}${A?` <button class="x" title="حذف الحقل" onclick="delField('${f.id}')">✖</button>`:''}</th>`);
+ if(A)h+='<th>إجراءات</th>';h+='</tr></thead><tbody>';
+ list.forEach((s,i)=>{h+=`<tr><td>${i+1}</td><td>${s.photo?`<img class="th" src="${s.photo}">`:'—'}</td><td class="nm">${esc(s.name)}</td>`;
+  VF.forEach(f=>h+=`<td>${esc(s.data[f.id])}</td>`);
+  if(A)h+=`<td style="white-space:nowrap">${s.photo?`<button class="ic b6" title="تنزيل الصورة" onclick="dl('${s.id}')">⬇️</button>`:''}<button class="ic b3" title="تعديل" onclick="editSt('${s.id}')">✏️</button><button class="ic b4" title="حذف" onclick="del('${s.id}')">🗑️</button></td>`;
+  h+='</tr>'});
+ if(!list.length)h+=`<tr><td colspan="${VF.length+4}">لا توجد بيانات</td></tr>`;
+ $('#app').innerHTML=h+'</tbody></table></div></div>'}
+function form(s,mine){let h='';
+ if(!mine)h+=`<label>الاسم</label><input type="text" id="f_name" value="${esc(s.name)}">`;
+ S.fields.filter(f=>!(mine&&isHid(f))).forEach(f=>h+=`<label>${esc(f.label)}${f.id=='nid'?' (14 رقم)':''}</label><input type="text" id="f_${f.id}" value="${esc(s.data[f.id])}" ${f.id=='nid'?'inputmode="numeric" maxlength="14"':''}>`);
+ return h+`<label>📷 الصورة الشخصية</label><input type="file" id="f_ph" accept="image/*" style="margin:6px 0 14px">`}
+function readForm(s,mine,cb){
+ if(!mine){const n=$('#f_name').value.trim();if(!n)return toast('اكتب الاسم');
+  if(S.students.some(x=>x.id!=s.id&&norm(x.name)==norm(n)))return toast('الاسم موجود مسبقاً');s.name=n}
+ for(const f of S.fields){const el=$('#f_'+f.id);if(!el)continue;let v=el.value.trim();if(f.id=='nid'){v=dg(v);if(v&&!/^\d{14}$/.test(v))return toast('الرقم القومي يجب أن يكون 14 رقماً')}s.data[f.id]=v}
+ const p=$('#f_ph').files[0];
+ if(p){const r=new FileReader();r.onload=()=>{s.photo=r.result;s.photoType=p.type;cb()};r.readAsDataURL(p)}else cb()}
+function saveMine(){const s=S.students.find(x=>x.id==me.id);readForm(s,true,()=>{save();render();toast('تم حفظ بياناتك ✅')})}
+function modal(t,b,ok){$('#dT').textContent=t;$('#dB').innerHTML=b;$('#dOk').onclick=ok;dlg.showModal()}
+function editSt(id){if(!isA())return;const n=!id,s=n?{id:uid(),name:'',data:{}}:S.students.find(x=>x.id==id);
+ modal(n?'إضافة طالب':'تعديل بيانات الطالب',form(s),()=>readForm(s,false,()=>{if(n)S.students.push(s);save();dlg.close();render();toast('تم الحفظ ✅')}))}
+function del(id){if(isA()&&confirm('حذف هذا الطالب؟')){S.students=S.students.filter(s=>s.id!=id);save();render()}}
+function delAll(){if(isA()&&confirm('سيتم حذف جميع الطلاب وبياناتهم. متأكد؟')){S.students=[];save();render();toast('تم حذف السجل')}}
+function addField(){if(!isA())return;modal('إضافة حقل جديد','<label>اسم الحقل</label><input type="text" id="nf">',()=>{const l=$('#nf').value.trim();if(!l)return;
+ if(!S.fields.some(f=>norm(f.label)==norm(l)))S.fields.push({id:'f'+uid(),label:l});save();dlg.close();render()})}
+function delField(id){if(!isA())return;if(confirm(id=='nid'?'تحذير: حذف الرقم القومي سيمنع دخول الطلاب لأنه كلمة المرور. متأكد؟':'حذف هذا العمود وبياناته؟')){S.fields=S.fields.filter(f=>f.id!=id);S.students.forEach(s=>delete s.data[id]);save();render()}}
+function settings(){if(!isA())return;
+ const opts=k=>S.students.filter(s=>norm(s.name).includes(norm(k))).map(s=>`<option value="${s.id}">${esc(s.name)}${s.pw?' 🔑':''}</option>`).join('');
+ modal('⚙️ إعدادات كلمة مرور المستخدم','<div style="background:#eef2ff;border:2px solid #a5b4fc;border-radius:14px;padding:14px;margin-bottom:14px"><b style="color:#4338ca">🔐 كلمة مرور موحدة لكل المستخدمين</b><div class="hint">الحالة: '+(S.gpw?'مفعّلة':'غير مفعّلة (الدخول بالرقم القومي)')+'</div><input type="text" id="gp" placeholder="اكتب كلمة المرور الموحدة" value="'+esc(S.gpw||'')+'"><div class="bar" style="margin:0"><button class="btn b2" onclick="setG(1)">💾 تفعيل للكل</button><button class="btn b4" onclick="setG(0)">↩️ إلغاء الموحدة</button></div></div><b style="color:#4338ca">👤 كلمة مرور لطالب محدد</b><br><label>بحث عن الطالب</label><input type="search" id="stq" oninput="$(\'#stS\').innerHTML=window._o(this.value)"><label>اختر الطالب</label><select id="stS" size="5"></select><label>كلمة المرور الجديدة</label><input type="text" id="np"><div class="hint">اتركها فارغة للعودة إلى الرقم القومي (أو الكلمة الموحدة إن وُجدت). 🔑 = كلمة مرور مخصصة تتقدم على الموحدة. كلمة مرور المطور لا تتغير.</div>',()=>{
+  const id=$('#stS').value;if(!id)return toast('اختر الطالب');const st=S.students.find(x=>x.id==id),v=$('#np').value.trim();
+  if(v)st.pw=v;else delete st.pw;save();dlg.close();toast(v?'تم تغيير كلمة المرور ✅':'عادت كلمة المرور للرقم القومي ✅')});
+ window._o=opts;$('#stS').innerHTML=opts('');if(S.students.length)$('#stS').selectedIndex=0}
+function setG(on){if(!isA())return;const v=$('#gp').value.trim();
+ if(on){if(!v)return toast('اكتب كلمة المرور الموحدة');S.gpw=v}else{delete S.gpw;$('#gp').value=''}
+ save();dlg.close();toast(on?'تم تعيين كلمة مرور واحدة لكل المستخدمين ✅':'عاد الدخول بالرقم القومي ✅')}
+function delFieldDlg(){if(!isA())return;if(!S.fields.length)return toast('لا توجد حقول');modal('حذف حقل','<label>اختر الحقل المراد حذفه</label><select id="df">'+S.fields.map(f=>`<option value="${f.id}">${esc(f.label)}</option>`).join('')+'</select>',()=>{const id=$('#df').value;dlg.close();delField(id)})}
+function dl(id){if(!isA())return;const s=S.students.find(x=>x.id==id);if(!s.photo)return;
+ const ext=((s.photoType||s.photo.slice(5,s.photo.indexOf(';'))).split('/')[1]||'png').replace('jpeg','jpg');
+ const a=document.createElement('a');a.href=s.photo;a.download=s.name+'.'+ext;document.body.appendChild(a);a.click();a.remove()}
+// copy / paste
+function tsv(){return [['الاسم',...S.fields.map(f=>f.label)],...S.students.map(s=>[s.name,...S.fields.map(f=>s.data[f.id]||'')])].map(r=>r.join('\t')).join('\n')}
+function copyTbl(){const t=tsv();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}).finally(()=>toast('تم نسخ الجدول 📄'))}
+function pasteDlg(){modal('لصق من Excel','<div class="hint">الصق الجدول والصف الأول عناوين الأعمدة (الاسم + الحقول). الحقول الجديدة تُضاف تلقائياً.</div><textarea id="pt" rows="9"></textarea>',()=>{
+ const rows=$('#pt').value.split(/\r?\n/).filter(r=>r.trim()).map(r=>r.split('\t'));if(rows.length<2)return toast('الصق عنواناً وصفاً واحداً على الأقل');
+ const hd=rows[0].map(x=>x.trim());let ni=hd.findIndex(x=>/اسم|name/i.test(x));if(ni<0)ni=0;
+ const cols=hd.map((h,i)=>{if(i==ni||!h)return null;let f=fieldFor(h);if(!f){f={id:'f'+uid(),label:h};S.fields.push(f)}return f});
+ let c=0;rows.slice(1).forEach(r=>{const n=(r[ni]||'').trim();if(!n)return;let s=S.students.find(x=>norm(x.name)==norm(n));if(!s){s={id:uid(),name:n,data:{}};S.students.push(s)}
+  cols.forEach((f,i)=>{if(f&&r[i]!==undefined&&r[i].trim())s.data[f.id]=r[i].trim()});c++});
+ save();dlg.close();render();toast('تم لصق '+c+' صف ✅')})}
+// import names
+async function unzip(buf){const d=new DataView(buf),u=new Uint8Array(buf);let e=u.length-22;while(e>=0&&d.getUint32(e,true)!=0x06054b50)e--;
+ if(e<0)throw 0;const n=d.getUint16(e+10,true);let p=d.getUint32(e+16,true);const out={},td=new TextDecoder();
+ for(let i=0;i<n;i++){const m=d.getUint16(p+10,true),cs=d.getUint32(p+20,true),nl=d.getUint16(p+28,true),el=d.getUint16(p+30,true),cl=d.getUint16(p+32,true),lo=d.getUint32(p+42,true),nm=td.decode(u.subarray(p+46,p+46+nl));
+  p+=46+nl+el+cl;if(!/^xl\/(sharedStrings|worksheets\/sheet\d+)\.xml$/.test(nm))continue;
+  const st=lo+30+d.getUint16(lo+26,true)+d.getUint16(lo+28,true),dat=u.subarray(st,st+cs);
+  out[nm]=td.decode(m==0?dat:await new Response(new Blob([dat]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
+ return out}
+async function readXlsx(buf){const z=await unzip(buf),P=x=>new DOMParser().parseFromString(x,'text/xml'),sh=[];
+ if(z['xl/sharedStrings.xml'])[...P(z['xl/sharedStrings.xml']).getElementsByTagName('si')].forEach(si=>sh.push([...si.getElementsByTagName('t')].map(t=>t.textContent).join('')));
+ const k=Object.keys(z).filter(x=>x.includes('worksheets')).sort()[0],rows=[];
+ [...P(z[k]).getElementsByTagName('row')].forEach(r=>{const a=[];[...r.getElementsByTagName('c')].forEach(c=>{let col=0;for(const ch of (c.getAttribute('r')||'').replace(/\d/g,''))col=col*26+ch.charCodeAt(0)-64;
+  const t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0];let val=t=='inlineStr'?[...c.getElementsByTagName('t')].map(x=>x.textContent).join(''):v?(t=='s'?sh[+v.textContent]:(/^[\d.]+E\+?\d+$/i.test(v.textContent)?Number(v.textContent).toLocaleString('fullwide',{useGrouping:false}):v.textContent)):'';a[col-1]=val});rows.push(a)});
+ return rows}
+$('#fx').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!isA())return;
+ try{let rows;if(/\.xlsx$/i.test(f.name))rows=await readXlsx(await f.arrayBuffer());else rows=(await f.text()).split(/\r?\n/).map(r=>r.split(/[\t,;]/).map(x=>x.replace(/^"|"$/g,'')));
+  let ci=0,start=0;for(let r=0;r<Math.min(rows.length,10);r++){const i=(rows[r]||[]).findIndex(x=>/^\s*(الاسم|اسم|اسم الطالب|name)\s*$/i.test(x||''));if(i>=0){ci=i;start=r+1;break}}
+  const hd=start?(rows[start-1]||[]).map(x=>String(x||'').trim()):[],cols=[];
+  hd.forEach((h,i)=>{if(i==ci||!h)return;let f=fieldFor(h);if(!f){f={id:'f'+uid(),label:h};S.fields.push(f)}cols[i]=f});
+  let c=0,u=0;rows.slice(start).forEach(r=>{r=r||[];const n=(r[ci]||'').toString().trim();if(!n)return;let st=S.students.find(x=>norm(x.name)==norm(n));
+   if(!st){st={id:uid(),name:n,data:{}};S.students.push(st);c++}else u++;
+   cols.forEach((f,i)=>{if(!f)return;let v=String(r[i]??'').trim();if(isNidF(f))v=dg(v);if(v)st.data[f.id]=v})});
+  save();render();toast('تم استيراد '+c+' اسم جديد'+(u?' وتحديث '+u:'')+(cols.filter(Boolean).length?' مع '+cols.filter(Boolean).length+' حقل':'')+' ✅')}catch(x){toast('تعذر قراءة الملف ❌ (استخدم xlsx أو csv)')}};
+// بيانات مستوردة مسبقاً من ملف الصف الثالث (تُضاف مرة واحدة كأنها استيراد من المسؤول)
+const SEEDH=['الكود','الفصل','الرقم القومي','الصف','النوع','كلمة المرور','الاميل البديل'];
+const SEED=[["احمد محمود احمد ابراهيم","468511166","1","30907262201678","الثالث","ذكر","Std#123456","elrashad2019@gmail.com"],["ادهم محمد كمال عبد التواب","469500725","1","30903032201495","الثالث","ذكر","Std#123456",""],["حمادة محمد رشاد توفيق","466888011","1","30905252202312","الثالث","ذكر","Std#123456",""],["زياد سيد محمد عويس","459410631","1","30904252201336","الثالث","ذكر","Std#123456",""],["سيد رفعج عبدالحميد يسن","473544635","1","30904282200733","الثالث","ذكر","Std#123456",""],["عبد الرحمن صبحي عودة ربو حوش","467521745","1","30811042201513","الثالث","ذكر","Std#123456",""],["عبدالله حماده حجازي رمضان","473428629","1","30812142201118","الثالث","ذكر","Std#123456",""],["عبدالله ربيع احمد احمد","481270296","1","30905012201157","الثالث","ذكر","Std#123456",""],["عبدالله عيد محمد احمد","473544375","1","30905052200579","الثالث","ذكر","Std#123456",""],["عمر رجائى شعبان طه","468109194","1","30905062200194","الثالث","ذكر","Std#123456",""],["عمرو احمد بكري ابراهيم","473544688","1","30905032200556","الثالث","ذكر","Std#123456",""],["محمد جمال عبدالعظيم صالح","459087045","1","30811132202195","الثالث","ذكر","Std#123456",""],["محمد محمود ابراهيم محمد","458702985","1","30810182202777","الثالث","ذكر","Std#123456",""],["محمد محمود سرور عبدالعظيم","459234242","1","30904282200512","الثالث","ذكر","Std#123456",""],["محمود صبحى فتحي شحاتة","473544105","1","30906192200273","الثالث","ذكر","Std#123456",""],["هشام سمير جابر محمد","473544573","1","30907252202072","الثالث","ذكر","Std#123456",""],["يوسف شعبان فتحى قرنى","466190331","1","30812272201756","الثالث","ذكر","Std#123456",""],["يوسف عبد القوي عبد التواب عبد القوي","467369556","1","30907162201697","الثالث","ذكر","Std#123456",""],["اسراء رزيق جمعة حميدة","473428807","1","30812172202143","الثالث","انثى","Std#123456",""],["اسراء وليد سيد سعيد","473544883","1","30907202201881","الثالث","انثى","Std#123456",""],["الاء عبد المرضى محمود جابر","472233979","1","30909212200045","الثالث","انثى","Std#123456",""],["الزهراء محمد جمعة حميدة","473545300","1","30909102200767","الثالث","انثى","Std#123456",""],["اميرة رمضان محمد احمد","473546408","1","30901202201689","الثالث","انثى","Std#123456",""],["ايمان احمد سيد احمد","468215482","1","30904232201283","الثالث","انثى","Std#123456",""],["ايه عصام عبدالفتاح محمد","473560030","1","30904042203026","الثالث","انثى","Std#123456",""],["ايه عماد محمود توفيق","459110699","1","30901072201525","الثالث","انثى","Std#123456",""],["ايه عيد فؤاد محمد","468507408","1","30810282202146","الثالث","انثى","Std#123456",""],["بسمة عادل عبد العظيم محمد","468507464","1","30903152203165","الثالث","انثى","Std#123456",""],["حبيبة عاطف شفيق حميدة","473428907","1","30901122201726","الثالث","انثى","Std#123456",""],["حبيبه طه ممدوح احمد","468427842","1","30909062201005","الثالث","انثى","Std#123456",""],["داليا احمد جلال تمام","458704185","1","30812262201162","الثالث","انثى","Std#123456",""],["رحاب اسماعيل محمد هاشم","468292249","1","30912152200424","الثالث","انثى","Std#123456",""],["رحمه محمد شحاته محمود","468507485","1","30812132203201","الثالث","انثى","Std#123456",""],["رضوى على موسى موسى","473537653","1","30912212201646","الثالث","انثى","Std#123456",""],["سارة عصام بكري ابراهيم","473428941","1","30901052201863","الثالث","انثى","Std#123456",""],["سمر ربيع كمال عبدالوهاب","473546273","1","30908062201327","الثالث","انثى","Std#123456",""],["ضحي حافظ محمد حافظ","468427212","1","30904152202823","الثالث","انثى","Std#123456",""],["علياء بدر حنفى محمود","468215269","1","30903252202085","الثالث","انثى","Std#123456",""],["ملك هاشم جمعة محمد","468215363","1","30904212201546","الثالث","انثى","Std#123456",""],["منه محمد ممدوح محمد","462918305","1","30901142201609","الثالث","انثى","Std#123456",""],["ندي احمد عبد ل بكر","471888536","1","30905242201288","الثالث","انثى","Std#123456",""],["احمد ربيع عيسى سيد","459561501","2","30902162200893","الثالث","ذكر","Std#123456",""],["احمد رمضان زكريا احمد","466506024","2","30810162202134","الثالث","ذكر","Std#123456",""],["احمد سعيد حسنين مصطفى","466506187","2","30906242200415","الثالث","ذكر","Std#123456",""],["محمد عيد حسن عبد العاطى","466621777","2","30811032201752","الثالث","ذكر","Std#123456",""],["احمد محمد مرعى شعبان","462911092","2","30901092201432","الثالث","ذكر","Std#123456",""],["اسلام فرج ابراهيم سيد","466325901","2","30901222201618","الثالث","ذكر","Std#123456",""],["مشرف رمضان زكريا عبد العليم","466558005","2","30811262202014","الثالث","ذكر","Std#123456",""],["عبدالرحمن ابوالخير شحاته محمد","466325830","2","30811042201491","الثالث","ذكر","Std#123456",""],["عمرو سمير محمد محمد","466382699","2","30902082201538","الثالث","ذكر","Std#123456",""],["فتحى محمد فتحى حسن","466522760","2","30907092201937","الثالث","ذكر","Std#123456",""],["محمد بدر على محمد","466326435","2","30907292201451","الثالث","ذكر","Std#123456",""],["مصطفى مشرف زكريا عبد العليم","466558051","2","30903082202093","الثالث","ذكر","Std#123456",""],["معاذ سعيد عوض توفيق","466506001","2","30907212201472","الثالث","ذكر","Std#123456",""],["يوسف محمد بكرى عبد لله","466627028","2","30908202201179","الثالث","ذكر","Std#123456",""],["يوسف سيد عبد الحليم منتصر","458780749","2","30904132201316","الثالث","ذكر","Std#123456",""],["يوسف شعبان عبدالمعتمد مبروك","458703112","2","30812282201398","الثالث","ذكر","Std#123456",""],["يوسف محمد سلمان سليمان","466713459","2","30907222201896","الثالث","ذكر","Std#123456",""],["يوسف محمد معتمد احمد","459084075","2","30908202201217","الثالث","ذكر","Std#123456",""],["اسراء ررنى سيد محمد","467196599","2","30909122200569","الثالث","انثى","Std#123456",""],["الزهراء حسام الدين محفوظ احمد","467642358","2","31003162200221","الثالث","انثى","Std#123456",""],["ايه عيد خليفة احمد","467103410","2","30812072200968","الثالث","انثى","Std#123456",""],["دعاء عامر سيد عويس","466326335","2","30904152202807","الثالث","انثى","Std#123456",""],["رحاب رمضان ابراهيم عبدالحميد","466326222","2","30903192202722","الثالث","انثى","Std#123456",""],["رحاب محمد محمود ربيع","466326451","2","30908192201027","الثالث","انثى","Std#123456",""],["رحمه ربيع محمد بكر","466326348","2","30906218800541","الثالث","انثى","Std#123456",""],["رحمه محمد جمعه عبدالوهاب","466326409","2","30907132201803","الثالث","انثى","Std#123456",""],["سارة خالد محمد عبد العظيم","467368424","2","30812252201768","الثالث","انثى","Std#123456",""],["ساره عويس محمد عثمان","466315689","2","30909202200047","الثالث","انثى","Std#123456",""],["سلسبيل هانم سيد كامل","467369655","2","30904262201083","الثالث","انثى","Std#123456",""],["شروق رمضان مبارك عبدالمطلب","462918109","2","30902032201987","الثالث","انثى","Std#123456",""],["شهد بكير محمد بكير","467116974","2","30811042201564","الثالث","انثى","Std#123456",""],["صباح محمد لطفى مسعد","466732057","2","30902062200446","الثالث","انثى","Std#123456",""],["عائشة عزام عويس جمعه","466732006","2","30905092201527","الثالث","انثى","Std#123456",""],["لمياء علاء عبدالتواب محمد","466326428","2","30908062201408","الثالث","انثى","Std#123456",""],["مروه كمال محمد محمود","466325996","2","30812042201226","الثالث","انثى","Std#123456",""],["ملك محمود فرج عبد العليم","466551661","2","30907232201622","الثالث","انثى","Std#123456",""],["منة لله رمضان زكريا عبد الصمد","466732095","2","30906052200044","الثالث","انثى","Std#123456",""],["منة لله ياسر عباس ابراهيم","466522704","2","30903312200966","الثالث","انثى","Std#123456",""],["مى صالح دسورى على","466785842","2","30908102201783","الثالث","انثى","Std#123456",""],["مى محمود سيد امين","466326493","2","30909302202144","الثالث","انثى","Std#123456",""],["ياسمين ممدوح حجاج حسن","466713523","2","30811082201567","الثالث","انثى","Std#123456",""],["احمد محمود مجدى عبدل","466207115","3","30811252202776","الثالث","ذكر","Std#123456",""],["سيف عبدالوهاب بدوي عبدالوهاب","463335490","3","30904282200695","الثالث","ذكر","Std#123456",""],["عاطف احمد ربيع محمود","466315622","3","30908082202036","الثالث","ذكر","Std#123456",""],["عبد الرحمن عامر عبد التواب ابراهيم","466206441","3","30810302201591","الثالث","ذكر","Std#123456",""],["عبدالرحمن حسن على سيد","466190115","3","30812262201391","الثالث","ذكر","Std#123456",""],["عبد الله عامر عبد الله بكر","464575473","3","30811232202478","الثالث","ذكر","Std#123456",""],["فارس عيد محمد مبروك","464196166","3","30904132201979","الثالث","ذكر","Std#123456",""],["محمد ربيع احمد محمد","466315160","3","30904232201518","الثالث","ذكر","Std#123456",""],["محمد ربيع سعد طه","464161930","3","30902102202331","الثالث","ذكر","Std#123456",""],["محمد سلامة على احمد","473428039","3","30812202203077","الثالث","ذكر","Std#123456",""],["محمود وليد محمود عثمان","466060683","3","30812262201375","الثالث","ذكر","Std#123456",""],["مهند حمادة محمود احمد","464574885","3","30901202201999","الثالث","ذكر","Std#123456",""],["يحيى ربيع احمد اسماعيل","466206580","3","30905292200614","الثالث","ذكر","Std#123456",""],["اسراء وليد محمد عبداللطيف","466191825","3","30811042202706","الثالث","انثى","Std#123456",""],["بسمة مجدى فواد زاهر","466206837","3","30906022200562","الثالث","انثى","Std#123456",""],["خديجه شعبان هنداوى على","464515901","3","30903152203106","الثالث","انثى","Std#123456",""],["رحاب هلال صلاح كمال","466190432","3","30904162201906","الثالث","انثى","Std#123456",""],["ريهام عبدالتواب عبدالعظيم حسن","466190214","3","30812172202127","الثالث","انثى","Std#123456",""],["شروق طه عبد التواب حماد","463854068","3","30905242200508","الثالث","انثى","Std#123456",""],["شروق عبدالعظيم جابر عبدالعظيم","459109415","3","30905062202103","الثالث","انثى","Std#123456",""],["شروق محمد ربيع قرنى","459610217","3","30903182202627","الثالث","انثى","Std#123456",""],["شروق محمد ربيع يسن","466206941","3","30812212202362","الثالث","انثى","Std#123456",""],["شروق نبيل عبدالحميد عويس","459612071","3","30902042200466","الثالث","انثى","Std#123456",""],["شهد احمد عرفه توفيق","459110344","3","30903052201122","الثالث","انثى","Std#123456",""],["شهد خالد حنفى عبدالسلام","466206788","3","30811092202367","الثالث","انثى","Std#123456",""],["شهد رجب وردانى عبدالتواب","463271536","3","30907122202305","الثالث","انثى","Std#123456",""],["شهد شعبان حسن قرنى","459622522","3","30901302200825","الثالث","انثى","Std#123456",""],["شيماء كمال عبد العال محمد","466206917","3","30905182201062","الثالث","انثى","Std#123456",""],["ضحى عبدالستار حسين محمد","466315604","3","30905302200863","الثالث","انثى","Std#123456",""],["فاطمه احمد شعبان احمد","466325975","3","30901222201588","الثالث","انثى","Std#123456",""],["فدوى محمد عدلى سليمان","462918274","3","30812272201942","الثالث","انثى","Std#123456",""],["مروه محمود جابر محمد","463302397","3","30908022201286","الثالث","انثى","Std#123456",""],["مريم سلامه محمد عبدالعزيز","466315094","3","30903212202929","الثالث","انثى","Std#123456",""],["مريم عصام رجب زكى","459109570","3","30902262200769","الثالث","انثى","Std#123456",""],["منار سعيد سعد جنيدى","466192714","3","30812072200909","الثالث","انثى","Std#123456",""],["منه احمد محمد شعبان","466192526","3","30812012202767","الثالث","انثى","Std#123456",""],["منه جابر سيد احمد","466315685","3","30909102200783","الثالث","انثى","Std#123456",""],["مهرائيل عاطف فواد زاهر","466206735","3","30901182201164","الثالث","انثى","Std#123456",""],["نورهان حافظ محمد عبد العزيز","466206822","3","30905182201003","الثالث","انثى","Std#123456",""],["هبه علاء ربيع محمود","466315617","3","30908062201343","الثالث","انثى","Std#123456",""],["ابراهيم جمال درويش حسين","459624527","4","30904152202998","الثالث","ذكر","Std#123456",""],["اسلام رجب عويس سيد","458703058","4","30810072201376","الثالث","ذكر","Std#123456",""],["حسام محمد بدوي محمد","463309448","4","30810132201699","الثالث","ذكر","Std#123456",""],["حماده محمود عبدالبر عبدالحميد","455011984","4","30711202203033","الثالث","ذكر","Std#123456",""],["زياد حجاج رجب شحاتة","473428082","4","30810302201613","الثالث","ذكر","Std#123456",""],["زياد محمد كمال عبدالعال","463589765","4","30801082202657","الثالث","ذكر","Std#123456",""],["سيف سامى عبدالحميد عويس","458703167","4","30810222202732","الثالث","ذكر","Std#123456",""],["شريف نبيل سيد جوده","459615335","4","30901062201616","الثالث","ذكر","Std#123456",""],["على وحيد محمد محمود","459087680","4","30811012203791","الثالث","ذكر","Std#123456",""],["كريم روبى عبد الخالق محمد","466551670","4","30910012208457","الثالث","ذكر","Std#123456",""],["محمد علاء احمد امين","466314848","4","30811292202191","الثالث","ذكر","Std#123456",""],["محمد عماد محمد على","464252157","4","30905042200279","الثالث","ذكر","Std#123456",""],["محمد كمال محمود محمد","462452650","4","30712042202333","الثالث","ذكر","Std#123456",""],["محمد مجدى حسين مصطفى","466206521","4","30908112201218","الثالث","ذكر","Std#123456",""],["محمود حسن احمد ابراديم","473544341","4","30909302202411","الثالث","ذكر","Std#123456",""],["مصطفى محمود ربيع يسن","466206533","4","30906202200676","الثالث","ذكر","Std#123456",""],["مصطفي محمد سيد ابراديم","468427626","4","30902182201179","الثالث","ذكر","Std#123456",""],["معاذ عماد رمضان عبدالعظيم","459234262","4","30810152203094","الثالث","ذكر","Std#123456",""],["ماند صقر قرنى شاكر","460202748","4","30902172201111","الثالث","ذكر","Std#123456",""],["اسراء ياسر ربيع فتحى","462908872","4","30810122202107","الثالث","انثى","Std#123456",""],["امانى سلامه رغلول محمود","462918326","4","30904112201743","الثالث","انثى","Std#123456",""],["بسملة صبحى عبد الصالحين على","466522744","4","30903172202106","الثالث","انثى","Std#123456",""],["دعاء عماد محمد محمد","458704503","4","30903292201561","الثالث","انثى","Std#123456",""],["رحاب عماد محمود احمد","459110732","4","30901122201785","الثالث","انثى","Std#123456",""],["روضة رمضان عبد العال رشيدى","466785811","4","30905012203648","الثالث","انثى","Std#123456",""],["سلمى حامد سعداوى فيصل","458781229","4","30904042202984","الثالث","انثى","Std#123456",""],["ضحى محمد عبد العظيم طلب","466207165","4","30905182200988","الثالث","انثى","Std#123456",""],["ضحي احمد عثمان محمد","468507282","4","30909222202062","الثالث","انثى","Std#123456",""],["كنرى عادل سعيد ابراديم","463308436","4","30906122200705","الثالث","انثى","Std#123456",""],["مريم علاء عبدالحميد عويس","463302336","4","30902212200784","الثالث","انثى","Std#123456",""],["ملك اشرف ممدوح حلمى","459612579","4","30904042203042","الثالث","انثى","Std#123456",""],["ملك محمد ربيع عبداللطيف","459110500","4","30904012205563","الثالث","انثى","Std#123456",""],["منه حسين عبدالونيس قرنى","458704686","4","30901282201021","الثالث","انثى","Std#123456",""],["ندي اشرف محمد عوض","468438819","4","30909232200041","الثالث","انثى","Std#123456",""],["نور طه سيد محمد","464572952","4","30812112200842","الثالث","انثى","Std#123456",""],["نورهان ايمن شريف محمد","459177679","4","30905252200727","الثالث","انثى","Std#123456",""],["هبه ايمن جابر محمد","459622089","4","30812282200464","الثالث","انثى","Std#123456",""],["هناء مجدى شعبان سعد","458704801","4","30902162201202","الثالث","انثى","Std#123456",""],["ياسمين احمد محمد عبد القوي","468428085","4","30908152201148","الثالث","انثى","Std#123456",""]];
+function mergeSeed(){
+ const cols=SEEDH.map((h,i)=>{let f=fieldFor(h);if(!f){f={id:'f'+uid()+i,label:h};S.fields.push(f)}if(h=='كلمة المرور')f.hid=1;return f});
+ SEED.forEach(r=>{let st=S.students.find(x=>norm(x.name)==norm(r[0]));if(!st){st={id:uid()+Math.random().toString(36).slice(2,5),name:r[0],data:{}};S.students.push(st)}
+  cols.forEach((f,i)=>{const v=r[i+1];if(v&&!st.data[f.id])st.data[f.id]=v})})}
+load().then(()=>{if(S.seed!==1){mergeSeed();S.seed=1;save()}if(!S.v){if(!S.fields.some(f=>f.id=='nid'))S.fields.push({id:'nid',label:'الرقم القومي'});S.v=2;save()}fillSel()});
+</script>
+</body>
+</html>
